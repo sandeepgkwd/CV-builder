@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV builder - Dr. Sandeep Gaikwad V 1.0</title>
+<link rel="stylesheet" href="lib/bootstrap.min.css">
+<link rel="stylesheet" href="app/styles.css">
+</head>
+<body>
+<nav class="navbar navbar-dark app-navbar sticky-top px-3">
+  <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-sm btn-outline-light d-lg-none" data-action="toggle-sidebar" aria-label="Menu">&#9776;</button>
+    <a class="navbar-brand fw-semibold mb-0" href="#" data-action="go" data-view="dashboard">CV builder - Dr. Sandeep Gaikwad <span class="badge text-bg-light text-primary ms-1">V 1.0</span></a>
+  </div>
+  <form class="search-form flex-grow-1 mx-3" id="globalSearchForm" autocomplete="off">
+    <input type="search" class="form-control form-control-sm" id="globalSearch" placeholder="Search entries and documents… (Ctrl + K)">
+  </form>
+  <div class="d-flex align-items-center gap-2">
+    <span id="saveStatus" class="small text-white-50">Ready</span>
+    <span id="storageBadge" class="badge"></span>
+    <button class="btn btn-sm btn-outline-light nav-icon" data-action="go" data-view="tools" title="Document Tools"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Tools</button>
+    <button class="btn btn-sm btn-outline-light nav-icon" data-action="go" data-view="about" title="About"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"/></svg></button>
+    <button class="btn btn-sm btn-warning fw-semibold" data-action="go" data-view="export">Export CV</button>
+  </div>
+</nav>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="main">
+    <div class="p-5 text-center text-muted" id="loading">
+      <div class="spinner-border mb-3"></div>
+      <div>Loading database…</div>
+    </div>
+  </main>
+</div>
+
+<!-- Generic modal (content injected) -->
+<div class="modal fade" id="appModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content" id="appModalContent"></div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+<input type="file" id="hiddenFile" multiple hidden>
+
+<script src="lib/bootstrap.bundle.min.js"></script>
+<script src="lib/sql-wasm-inline.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/docx.iife.js"></script>
+<script src="lib/pdfmake.min.js"></script>
+<script src="lib/vfs_serif.js"></script>
+<script src="app/seed.js"></script>
+<script src="app/store.js"></script>
+<script src="app/forms.js"></script>
+<script src="app/cvmodel.js"></script>
+<script src="app/export.js"></script>
+<script src="app/tools.js"></script>
+<script src="app/importcv.js"></script>
+<script src="app/ui.js"></script>
+</body>
+</html>
